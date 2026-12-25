@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | Student Management System</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-50 p-6 text-slate-800">
+    <div class="mx-auto max-w-6xl">
+        <div class="mb-6 flex items-center justify-between">
+            <h1 class="text-2xl font-bold">Dashboard</h1>
+            <a href="/admin/" class="rounded-lg bg-indigo-600 px-4 py-2 text-sm font-medium text-white hover:bg-indigo-700">
+                Admin Panel
+            </a>
+        </div>
+
+        <div class="mb-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-5">
+            <div class="rounded-xl bg-white p-5 shadow">
+                <p class="text-xs uppercase text-slate-500">Total Students</p>
+                <p class="mt-2 text-3xl font-bold text-indigo-700">{{ total_students }}</p>
+            </div>
+            <div class="rounded-xl bg-white p-5 shadow">
+                <p class="text-xs uppercase text-slate-500">Active Students</p>
+                <p class="mt-2 text-3xl font-bold text-green-600">{{ active_students }}</p>
+            </div>
+            <div class="rounded-xl bg-white p-5 shadow">
+                <p class="text-xs uppercase text-slate-500">Departments</p>
+                <p class="mt-2 text-3xl font-bold">{{ total_departments }}</p>
+            </div>
+            <div class="rounded-xl bg-white p-5 shadow">
+                <p class="text-xs uppercase text-slate-500">Courses</p>
+                <p class="mt-2 text-3xl font-bold">{{ total_courses }}</p>
+            </div>
+            <div class="rounded-xl bg-white p-5 shadow">
+                <p class="text-xs uppercase text-slate-500">Enrollments</p>
+                <p class="mt-2 text-3xl font-bold text-indigo-600">{{ total_enrollments }}</p>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 gap-6 lg:grid-cols-2">
+            <div class="rounded-xl bg-white p-5 shadow">
+                <h2 class="mb-3 font-semibold">Recent Students</h2>
+                <ul class="divide-y divide-slate-100 text-sm">
+                    {% for s in recent_students %}
+                        <li class="py-2 flex justify-between">
+                            <span>{{ s.full_name }}</span>
+                            <span class="text-slate-500">{{ s.department.code }}</span>
+                        </li>
+                    {% empty %}
+                        <li class="py-4 text-slate-500">No students yet.</li>
+                    {% endfor %}
+                </ul>
+            </div>
+
+            <div class="rounded-xl bg-white p-5 shadow">
+                <h2 class="mb-3 font-semibold">Recent Enrollments</h2>
+                <ul class="divide-y divide-slate-100 text-sm">
+                    {% for e in recent_enrollments %}
+                        <li class="py-2 flex justify-between">
+                            <span>{{ e.student.full_name }} — {{ e.course.code }}</span>
+                            <span class="text-slate-500">{{ e.get_status_display }}</span>
+                        </li>
+                    {% empty %}
+                        <li class="py-4 text-slate-500">No enrollments yet.</li>
+                    {% endfor %}
+                </ul>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
